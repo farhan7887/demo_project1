@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History - MediCare Hospital</title>
+    <meta name="description" content="View patient medical history and records at MediCare Hospital.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏥%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-hospital-alt"></i>
+                <span>MediCare</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html#services" class="nav-link"><i class="fas fa-stethoscope"></i> Services</a></li>
+                <li><a href="../index.html#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link active"><i class="fas fa-user-circle"></i> Dashboard <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="patient-dashboard.html" class="dropdown-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>My Dashboard</span>
+                        </a>
+                        <a href="patient-history.html" class="dropdown-item">
+                            <i class="fas fa-history"></i>
+                            <span>Medical History</span>
+                        </a>
+                        <a href="#" id="logoutBtn" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Patient History Section -->
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Medical <span>History</span></h2>
+                <p>View your complete medical records and visit history</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h3><i class="fas fa-file-medical"></i> Patient Records</h3>
+                    <a href="patient-dashboard.html" class="btn btn-outline btn-sm">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                <div class="dashboard-card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Age</th>
+                                    <th>Disease/Condition</th>
+                                    <th>Visit Date</th>
+                                    <th>Doctor</th>
+                                    <th>Prescription</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Summary Cards -->
+            <div class="stats-cards" style="margin-top: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h4 id="totalVisits">0</h4>
+                        <p>Total Visits</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h4 id="uniqueDoctors">0</h4>
+                        <p>Doctors Consulted</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h4 id="totalPrescriptions">0</h4>
+                        <p>Prescriptions</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-first-aid"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h4 id="conditionsTreated">0</h4>
+                        <p>Conditions Treated</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3><i class="fas fa-hospital-alt"></i> MediCare Hospital</h3>
+                <p>Providing quality healthcare services since 1999.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="patient-dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                    <li><a href="appointment.html"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 MediCare Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/app.js"></script>
+    <script>
+        // Calculate and display summary statistics
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!Auth.checkAuth()) {
+                window.location.href = 'patient-login.html';
+                return;
+            }
+
+            const currentUser = Auth.getCurrentUser();
+            const userType = Auth.getUserType();
+            
+            let history = [];
+            if (userType === 'patient') {
+                history = PatientHistory.getByPatient(currentUser.id);
+            } else {
+                history = PatientHistory.getByDoctor(currentUser.name);
+            }
+
+            // Update summary stats
+            document.getElementById('totalVisits').textContent = history.length;
+            
+            const uniqueDoctors = new Set(history.map(h => h.doctor)).size;
+            document.getElementById('uniqueDoctors').textContent = uniqueDoctors;
+            
+            const prescriptions = history.filter(h => h.prescription && h.prescription !== '').length;
+            document.getElementById('totalPrescriptions').textContent = prescriptions;
+            
+            const uniqueConditions = new Set(history.map(h => h.disease)).size;
+            document.getElementById('conditionsTreated').textContent = uniqueConditions;
+        });
+    </script>
+</body>
+</html>

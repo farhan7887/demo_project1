@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            width: 550px;
+        }
+
+        .title {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .display-container {
+            margin-bottom: 20px;
+        }
+
+        .display {
+            background: #1e1e1e;
+            color: #00ff00;
+            font-size: 2.2em;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+            min-height: 70px;
+            word-wrap: break-word;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #667eea;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .mode-indicator {
+            text-align: center;
+            color: #764ba2;
+            font-size: 0.9em;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .number {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .number:hover {
+            background: #e0e0e0;
+        }
+
+        .operator {
+            background: #667eea;
+            color: white;
+            border: 2px solid #5568d3;
+        }
+
+        .operator:hover {
+            background: #5568d3;
+        }
+
+        .function {
+            background: #9f7aea;
+            color: white;
+            border: 2px solid #805ad5;
+            font-size: 0.95em;
+        }
+
+        .function:hover {
+            background: #805ad5;
+        }
+
+        .equals {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: 2px solid #38a169;
+            font-size: 1.3em;
+        }
+
+        .equals:hover {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+        }
+
+        .clear {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+            border: 2px solid #e53e3e;
+        }
+
+        .clear:hover {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .angle-label {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .angle-toggle {
+            background: #38a169;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .angle-toggle:hover {
+            background: #2f855a;
+            transform: translateY(-2px);
+        }
+
+        .toggle-advanced-btn {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+            border: 2px solid #dd6b20;
+            grid-column: span 5;
+            font-size: 1em;
+        }
+
+        .toggle-advanced-btn:hover {
+            background: linear-gradient(135deg, #dd6b20 0%, #c05621 100%);
+        }
+
+        .advanced-section {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .advanced-section.show {
+            display: block;
+        }
+
+        .advanced-title {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .memory-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .memory-display {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #e9ecef;
+        }
+
+        .memory-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .memory-btn {
+            background: #cbd5e0;
+            color: #2d3748;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+
+        .memory-btn:hover {
+            background: #a0aec0;
+            transform: translateY(-2px);
+        }
+
+        .memory-btn:disabled {
+            background: #e2e8f0;
+            color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .history-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            max-width: 400px;
+        }
+
+        .history-title {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .history-list {
+            background: white;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            border: 1px solid #e9ecef;
+        }
+
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #e9ecef;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #2d3748;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .history-item:hover {
+            background: #f0f0f0;
+            color: #667eea;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .clear-history-btn {
+            background: #f56565;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+
+        .clear-history-btn:hover {
+            background: #e53e3e;
+        }
+
+        .error-display {
+            color: #f56565;
+            font-weight: bold;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .history-section {
+                max-width: 100%;
+                width: 550px;
+            }
+
+            .calculator {
+                width: 550px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .calculator {
+                width: 100%;
+                min-width: 320px;
+            }
+
+            .history-section {
+                width: 100%;
+            }
+
+            .button-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .toggle-advanced-btn {
+                grid-column: span 4;
+            }
+
+            .advanced-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .display {
+                font-size: 1.8em;
+                padding: 15px;
+                min-height: 60px;
+            }
+
+            .title {
+                font-size: 1.5em;
+            }
+        }
+
+        .info-panel {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+            font-size: 0.9em;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        .info-panel strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="title">🔬 Scientific Calculator</div>
+            
+            <div class="display-container">
+                <div class="display" id="display">0</div>
+                <div class="mode-indicator" id="modeIndicator">Degrees | No Memory</div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-row">
+                    <span class="angle-label">📐 Angle Mode:</span>
+                    <button class="angle-toggle" onclick="toggleAngleMode()">
+                        <span id="angleModeText">Switch to Radians</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Basic Operations Row 1 -->
+            <div class="button-grid">
+                <button class="clear" onclick="clearDisplay()" title="Clear">C</button>
+                <button class="clear" onclick="backspace()" title="Backspace">⌫</button>
+                <button class="operator" onclick="appendOperator('/')" title="Division">/</button>
+                <button class="operator" onclick="appendOperator('*')" title="Multiplication">*</button>
+                <button class="function" onclick="percentage()" title="Percentage">%</button>
+                
+                <!-- Numbers and operations Row 2 -->
+                <button class="number" onclick="appendNumber('7')">7</button>
+                <button class="number" onclick="appendNumber('8')">8</button>
+                <button class="number" onclick="appendNumber('9')">9</button>
+                <button class="operator" onclick="appendOperator('-')" title="Subtraction">-</button>
+                <button class="function" onclick="squareRoot()" title="Square Root">√</button>
+                
+                <!-- Numbers and operations Row 3 -->
+                <button class="number" onclick="appendNumber('4')">4</button>
+                <button class="number" onclick="appendNumber('5')">5</button>
+                <button class="number" onclick="appendNumber('6')">6</button>
+                <button class="operator" onclick="appendOperator('+')" title="Addition">+</button>
+                <button class="function" onclick="squared()" title="Squared">x²</button>
+                
+                <!-- Numbers and operations Row 4 -->
+                <button class="number" onclick="appendNumber('1')">1</button>
+                <button class="number" onclick="appendNumber('2')">2</button>
+                <button class="number" onclick="appendNumber('3')">3</button>
+                <button class="function" onclick="power()" title="Power">x^y</button>
+                <button class="function" onclick="cubed()" title="Cubed">x³</button>
+                
+                <!-- Numbers and operations Row 5 -->
+                <button class="number" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+                <button class="number" onclick="appendDecimal()" title="Decimal">.</button>
+                <button class="function" onclick="toggleSign()" title="Toggle Sign">+/-</button>
+                <button class="equals" onclick="calculate()" title="Calculate">=</button>
+            </div>
+
+            <!-- Additional Functions -->
+            <div class="button-grid" style="margin-bottom: 0;">
+                <button class="function" onclick="reciprocal()" title="Reciprocal">1/x</button>
+                <button class="function" onclick="factorial()" title="Factorial">x!</button>
+                <button class="operator" onclick="appendOperator('MOD')" title="Modulo">MOD</button>
+                <button class="function" onclick="absolute()" title="Absolute Value">|x|</button>
+                <button class="function" onclick="piValue()" title="Pi">π</button>
+            </div>
+
+            <!-- Toggle Advanced Button -->
+            <div class="button-grid" style="margin-top: 10px; margin-bottom: 0;">
+                <button class="toggle-advanced-btn" onclick="toggleAdvanced()">
+                    <span id="toggleText">Show Advanced Functions</span>
+                </button>
+            </div>
+
+            <!-- Advanced Section -->
+            <div class="advanced-section" id="advancedSection">
+                <div class="advanced-title">📊 Trigonometric Functions</div>
+                <div class="advanced-grid">
+                    <button class="function" onclick="sine()" title="Sine">sin</button>
+                    <button class="function" onclick="cosine()" title="Cosine">cos</button>
+                    <button class="function" onclick="tangent()" title="Tangent">tan</button>
+                    <button class="function" onclick="asin()" title="Arcsine">asin</button>
+                    <button class="function" onclick="acos()" title="Arccosine">acos</button>
+                </div>
+
+                <div class="advanced-title" style="margin-top: 15px;">📈 Logarithmic & Exponential</div>
+                <div class="advanced-grid">
+                    <button class="function" onclick="atan()" title="Arctangent">atan</button>
+                    <button class="function" onclick="logarithm()" title="Log base 10">log</button>
+                    <button class="function" onclick="naturalLog()" title="Natural Logarithm">ln</button>
+                    <button class="function" onclick="exponential()" title="e^x">e^x</button>
+                    <button class="function" onclick="euler()" title="Euler's Number">e</button>
+                </div>
+
+                <div class="advanced-title" style="margin-top: 15px;">🌊 Hyperbolic Functions</div>
+                <div class="advanced-grid">
+                    <button class="function" onclick="sinh()" title="Hyperbolic Sine">sinh</button>
+                    <button class="function" onclick="cosh()" title="Hyperbolic Cosine">cosh</button>
+                    <button class="function" onclick="tanh()" title="Hyperbolic Tangent">tanh</button>
+                    <button class="function" onclick="asinh()" title="Inverse Hyperbolic Sine">asinh</button>
+                    <button class="function" onclick="acosh()" title="Inverse Hyperbolic Cosine">acosh</button>
+                </div>
+
+                <div class="advanced-title" style="margin-top: 15px;">💾 Memory Functions</div>
+                <div class="memory-section">
+                    <div class="memory-display" id="memoryDisplay">M: 0</div>
+                    <div class="memory-buttons">
+                        <button class="memory-btn" onclick="memoryClear()">MC</button>
+                        <button class="memory-btn" onclick="memoryRecall()">MR</button>
+                        <button class="memory-btn" onclick="memoryAdd()">M+</button>
+                        <button class="memory-btn" onclick="memorySubtract()">M-</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <strong>💡 Tips:</strong><br>
+                • Use DEG/RAD button to switch angle modes<br>
+                • Click <strong>Show Advanced Functions</strong> for more operations<br>
+                • Use memory buttons (M+, M-, MR, MC) to save values
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="history-title">📋 Calculation History</div>
+            <div class="history-list" id="historyList">
+                <div style="color: #a0aec0; text-align: center; padding: 20px;">No calculations yet</div>
+            </div>
+            <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let display = document.getElementById('display');
+        let currentValue = '0';
+        let previousValue = '';
+        let operation = null;
+        let shouldResetDisplay = false;
+        let isRadians = false;
+        let memory = 0;
+        let history = [];
+
+        // Initialize
+        updateDisplay();
+        updateModeIndicator();
+
+        function updateDisplay() {
+            let displayValue = currentValue.toString();
+            if (displayValue.length > 20) {
+                if (Math.abs(parseFloat(displayValue)) > 1e10 || Math.abs(parseFloat(displayValue)) < 1e-10) {
+                    displayValue = parseFloat(displayValue).toExponential(8);
+                }
+            }
+            display.textContent = displayValue;
+        }
+
+        function updateModeIndicator() {
+            const angleMode = isRadians ? 'Radians' : 'Degrees';
+            const memoryStatus = memory !== 0 ? `Memory: ${memory}` : 'No Memory';
+            document.getElementById('modeIndicator').textContent = `${angleMode} | ${memoryStatus}`;
+        }
+
+        function addToHistory(entry) {
+            history.unshift(entry);
+            if (history.length > 20) history.pop();
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+            if (history.length === 0) {
+                historyList.innerHTML = '<div style="color: #a0aec0; text-align: center; padding: 20px;">No calculations yet</div>';
+                return;
+            }
+            historyList.innerHTML = history.map((item, index) => 
+                `<div class="history-item" onclick="useFromHistory('${item.result}')">${item.expression} = ${item.result}</div>`
+            ).join('');
+        }
+
+        function useFromHistory(value) {
+            currentValue = value.toString();
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function clearHistory() {
+            history = [];
+            updateHistoryDisplay();
+        }
+
+        function toggleAngleMode() {
+            isRadians = !isRadians;
+            document.getElementById('angleModeText').textContent = isRadians ? 'Switch to Degrees' : 'Switch to Radians';
+            updateModeIndicator();
+        }
+
+        function appendNumber(num) {
+            if (shouldResetDisplay) {
+                currentValue = num;
+                shouldResetDisplay = false;
+            } else {
+                currentValue = currentValue === '0' ? num : currentValue + num;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldResetDisplay) {
+                currentValue = '0.';
+                shouldResetDisplay = false;
+            } else if (!currentValue.toString().includes('.')) {
+                currentValue += '.';
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (operation !== null && !shouldResetDisplay) {
+                calculate();
+            }
+            previousValue = currentValue;
+            operation = op;
+            shouldResetDisplay = true;
+        }
+
+        function backspace() {
+            if (shouldResetDisplay) return;
+            currentValue = currentValue.toString().slice(0, -1) || '0';
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (operation === null || shouldResetDisplay) return;
+
+            let result;
+            const prev = parseFloat(previousValue);
+            const current = parseFloat(currentValue);
+
+            switch (operation) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    if (current === 0) {
+                        result = 'Error: Division by zero';
+                    } else {
+                        result = prev / current;
+                    }
+                    break;
+                case 'MOD':
+                    result = prev % current;
+                    break;
+                case '^':
+                    result = Math.pow(prev, current);
+                    break;
+                default:
+                    return;
+            }
+
+            const expression = `${prev} ${operation} ${current}`;
+            if (typeof result !== 'string') {
+                addToHistory({ expression, result: result.toFixed(8).replace(/\.?0+$/, '') });
+            }
+
+            currentValue = result;
+            operation = null;
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        // Trigonometric Functions
+        function sine() {
+            const val = parseFloat(currentValue);
+            const angle = isRadians ? val : val * (Math.PI / 180);
+            currentValue = Math.sin(angle);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function cosine() {
+            const val = parseFloat(currentValue);
+            const angle = isRadians ? val : val * (Math.PI / 180);
+            currentValue = Math.cos(angle);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function tangent() {
+            const val = parseFloat(currentValue);
+            const angle = isRadians ? val : val * (Math.PI / 180);
+            currentValue = Math.tan(angle);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function asin() {
+            const val = parseFloat(currentValue);
+            if (val >= -1 && val <= 1) {
+                let result = Math.asin(val);
+                currentValue = isRadians ? result : result * (180 / Math.PI);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Domain error';
+            }
+            updateDisplay();
+        }
+
+        function acos() {
+            const val = parseFloat(currentValue);
+            if (val >= -1 && val <= 1) {
+                let result = Math.acos(val);
+                currentValue = isRadians ? result : result * (180 / Math.PI);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Domain error';
+            }
+            updateDisplay();
+        }
+
+        function atan() {
+            const val = parseFloat(currentValue);
+            let result = Math.atan(val);
+            currentValue = isRadians ? result : result * (180 / Math.PI);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        // Hyperbolic Functions
+        function sinh() {
+            currentValue = Math.sinh(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function cosh() {
+            currentValue = Math.cosh(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function tanh() {
+            currentValue = Math.tanh(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function asinh() {
+            currentValue = Math.asinh(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function acosh() {
+            const val = parseFloat(currentValue);
+            if (val >= 1) {
+                currentValue = Math.acosh(val);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Domain error';
+            }
+            updateDisplay();
+        }
+
+        // Logarithmic & Exponential
+        function logarithm() {
+            const val = parseFloat(currentValue);
+            if (val > 0) {
+                currentValue = Math.log10(val);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Invalid input';
+            }
+            updateDisplay();
+        }
+
+        function naturalLog() {
+            const val = parseFloat(currentValue);
+            if (val > 0) {
+                currentValue = Math.log(val);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Invalid input';
+            }
+            updateDisplay();
+        }
+
+        function exponential() {
+            currentValue = Math.exp(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        // Power & Root Functions
+        function squareRoot() {
+            const val = parseFloat(currentValue);
+            if (val >= 0) {
+                currentValue = Math.sqrt(val);
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Negative number';
+            }
+            updateDisplay();
+        }
+
+        function squared() {
+            currentValue = Math.pow(parseFloat(currentValue), 2);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function cubed() {
+            currentValue = Math.pow(parseFloat(currentValue), 3);
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function power() {
+            appendOperator('^');
+        }
+
+        // Other Functions
+        function factorial() {
+            const val = parseInt(currentValue);
+            if (val < 0) {
+                currentValue = 'Error: Negative number';
+            } else if (val === 0 || val === 1) {
+                currentValue = 1;
+            } else if (val > 170) {
+                currentValue = 'Error: Too large';
+            } else {
+                let result = 1;
+                for (let i = 2; i <= val; i++) {
+                    result *= i;
+                }
+                currentValue = result;
+            }
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function reciprocal() {
+            const val = parseFloat(currentValue);
+            if (val !== 0) {
+                currentValue = 1 / val;
+                shouldResetDisplay = true;
+            } else {
+                currentValue = 'Error: Division by zero';
+            }
+            updateDisplay();
+        }
+
+        function percentage() {
+            currentValue = parseFloat(currentValue) / 100;
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            currentValue = (parseFloat(currentValue) * -1).toString();
+            updateDisplay();
+        }
+
+        function piValue() {
+            if (shouldResetDisplay) {
+                currentValue = Math.PI;
+            } else {
+                currentValue += Math.PI;
+            }
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function euler() {
+            if (shouldResetDisplay) {
+                currentValue = Math.E;
+            } else {
+                currentValue += Math.E;
+            }
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function absolute() {
+            currentValue = Math.abs(parseFloat(currentValue));
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        // Memory Functions
+        function memoryClear() {
+            memory = 0;
+            updateModeIndicator();
+        }
+
+        function memoryRecall() {
+            currentValue = memory.toString();
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        function memoryAdd() {
+            memory += parseFloat(currentValue);
+            shouldResetDisplay = true;
+            updateModeIndicator();
+            updateDisplay();
+        }
+
+        function memorySubtract() {
+            memory -= parseFloat(currentValue);
+            shouldResetDisplay = true;
+            updateModeIndicator();
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentValue = '0';
+            previousValue = '';
+            operation = null;
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function toggleAdvanced() {
+            const advSection = document.getElementById('advancedSection');
+            const toggleBtn = document.getElementById('toggleText');
+            advSection.classList.toggle('show');
+            toggleBtn.textContent = advSection.classList.contains('show') ? 'Hide Advanced Functions' : 'Show Advanced Functions';
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') appendNumber(e.key);
+            if (e.key === '.') appendDecimal();
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') appendOperator(e.key);
+            if (e.key === 'Enter' || e.key === '=') calculate();
+            if (e.key === 'Escape') clearDisplay();
+            if (e.key === 'Backspace') backspace();
+        });
+    </script>
+</body>
+</html>

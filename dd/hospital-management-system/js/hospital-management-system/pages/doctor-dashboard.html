@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - MediCare Hospital</title>
+    <meta name="description" content="Doctor dashboard for managing appointments and patient records.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏥%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Dashboard Layout -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-user-md"></i>
+                <h3 id="sidebarName">Doctor Name</h3>
+                <p id="sidebarSpecialization">Specialization</p>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="doctor-dashboard.html" class="sidebar-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="doctor-profile.html" class="sidebar-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="patient-history.html" class="sidebar-item">
+                    <i class="fas fa-file-medical"></i>
+                    <span>Patient Records</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>My Schedule</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" id="logoutBtn" class="sidebar-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Doctor Dashboard</h2>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <p id="userName">Doctor Name</p>
+                        <span id="userRole">Specialization</span>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4 id="totalPatients">0</h4>
+                            <p>Total Patients</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4 id="todayAppointments">0</h4>
+                            <p>Today's Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4 id="pendingAppointments">0</h4>
+                            <p>Pending Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h4 id="totalAppointments">0</h4>
+                            <p>Total Appointments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Appointments -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3><i class="fas fa-list"></i> Recent Appointments</h3>
+                        <a href="#" class="btn btn-outline btn-sm">View All</a>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Symptoms</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody">
+                                    <!-- Data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <a href="patient-history.html" class="service-card" style="text-decoration: none; color: inherit;">
+                                <div class="service-icon">
+                                    <i class="fas fa-file-medical-alt"></i>
+                                </div>
+                                <h3>View Records</h3>
+                                <p>Access patient medical history</p>
+                            </a>
+                            
+                            <a href="doctor-profile.html" class="service-card" style="text-decoration: none; color: inherit;">
+                                <div class="service-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                    <i class="fas fa-user-edit"></i>
+                                </div>
+                                <h3>Edit Profile</h3>
+                                <p>Update your profile information</p>
+                            </a>
+                            
+                            <a href="#" class="service-card" style="text-decoration: none; color: inherit;">
+                                <div class="service-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                                    <i class="fas fa-prescription"></i>
+                                </div>
+                                <h3>Write Prescription</h3>
+                                <p>Create new prescription</p>
+                            </a>
+                            
+                            <a href="#" class="service-card" style="text-decoration: none; color: inherit;">
+                                <div class="service-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3>Messages</h3>
+                                <p>Check patient messages</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/app.js"></script>
+    <script>
+        // Update sidebar info
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Auth.checkAuth() && Auth.getUserType() === 'doctor') {
+                const currentUser = Auth.getCurrentUser();
+                document.getElementById('sidebarName').textContent = currentUser.name;
+                document.getElementById('sidebarSpecialization').textContent = currentUser.specialization;
+            }
+        });
+    </script>
+</body>
+</html>

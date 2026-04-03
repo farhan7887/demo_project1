@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediCare Hospital</title>
+    <meta name="description" content="Book an appointment with our expert doctors at MediCare Hospital.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏥%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fas fa-hospital-alt"></i>
+                <span>MediCare</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html#services" class="nav-link"><i class="fas fa-stethoscope"></i> Services</a></li>
+                <li><a href="../index.html#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+                <li class="dropdown">
+                    <a href="#" class="nav-link"><i class="fas fa-user-circle"></i> Login <i class="fas fa-chevron-down" style="font-size: 0.75rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="doctor-login.html" class="dropdown-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Doctor Login</span>
+                        </a>
+                        <a href="patient-login.html" class="dropdown-item">
+                            <i class="fas fa-user"></i>
+                            <span>Patient Login</span>
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointment Booking Section -->
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book an <span>Appointment</span></h2>
+                <p>Schedule your visit with our expert doctors</p>
+            </div>
+            
+            <div class="dashboard-card appointment-form">
+                <div class="dashboard-card-header">
+                    <h3><i class="fas fa-calendar-plus"></i> Appointment Details</h3>
+                </div>
+                <div class="dashboard-card-body">
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName"><i class="fas fa-user"></i> Patient Name</label>
+                                <input type="text" id="patientName" name="patientName" class="form-control" placeholder="Enter patient name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="patientAge"><i class="fas fa-birthday-cake"></i> Age</label>
+                                <input type="number" id="patientAge" name="patientAge" class="form-control" placeholder="Enter age" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactNumber"><i class="fas fa-phone"></i> Contact Number</label>
+                                <input type="tel" id="contactNumber" name="contactNumber" class="form-control" placeholder="Enter contact number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="doctorId"><i class="fas fa-user-md"></i> Select Doctor</label>
+                                <select id="doctorId" name="doctorId" class="form-control" required>
+                                    <option value="">-- Select a Doctor --</option>
+                                    <!-- Doctors will be populated by JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate"><i class="fas fa-calendar"></i> Preferred Date</label>
+                                <input type="date" id="appointmentDate" name="appointmentDate" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="appointmentTime"><i class="fas fa-clock"></i> Preferred Time</label>
+                                <select id="appointmentTime" name="appointmentTime" class="form-control" required>
+                                    <option value="">-- Select Time --</option>
+                                    <option value="09:00 AM">09:00 AM</option>
+                                    <option value="09:30 AM">09:30 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="10:30 AM">10:30 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="11:30 AM">11:30 AM</option>
+                                    <option value="02:00 PM">02:00 PM</option>
+                                    <option value="02:30 PM">02:30 PM</option>
+                                    <option value="03:00 PM">03:00 PM</option>
+                                    <option value="03:30 PM">03:30 PM</option>
+                                    <option value="04:00 PM">04:00 PM</option>
+                                    <option value="04:30 PM">04:30 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="symptoms"><i class="fas fa-notes-medical"></i> Symptoms / Reason for Visit</label>
+                            <textarea id="symptoms" name="symptoms" class="form-control" rows="4" placeholder="Please describe your symptoms or reason for the visit..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Available Doctors Preview -->
+            <div class="section-header" style="margin-top: 4rem;">
+                <h3>Our <span>Expert Doctors</span></h3>
+                <p>Choose from our team of experienced healthcare professionals</p>
+            </div>
+            
+            <div class="services-grid" id="doctorsPreview">
+                <!-- Doctors will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3><i class="fas fa-hospital-alt"></i> MediCare Hospital</h3>
+                <p>Providing quality healthcare services since 1999. Your health and well-being is our top priority.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="../index.html#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="doctor-login.html"><i class="fas fa-chevron-right"></i> Doctor Login</a></li>
+                    <li><a href="patient-login.html"><i class="fas fa-chevron-right"></i> Patient Login</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cardiology</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Neurology</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Pediatrics</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Orthopedics</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 MediCare Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/app.js"></script>
+    <script>
+        // Populate doctors preview
+        document.addEventListener('DOMContentLoaded', () => {
+            const doctors = Storage.get('doctors') || [];
+            const doctorsPreview = document.getElementById('doctorsPreview');
+            
+            if (doctorsPreview && doctors.length > 0) {
+                doctorsPreview.innerHTML = doctors.slice(0, 3).map(doctor => `
+                    <div class="service-card">
+                        <div class="service-icon" style="background: url('${doctor.image || '../images/default-doctor.jpg'}') center/cover;"></div>
+                        <h3>${doctor.name}</h3>
+                        <p><strong>${doctor.specialization}</strong></p>
+                        <p>${doctor.experience} experience</p>
+                        <a href="doctor-profile.html?id=${doctor.id}" class="btn btn-outline btn-sm" style="margin-top: 1rem;">
+                            <i class="fas fa-eye"></i> View Profile
+                        </a>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>
